@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOLO 手势小车环境</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene-canvas" aria-label="3D vehicle scene"></canvas>
+
+      <section id="hud" aria-label="vehicle status">
+        <div class="hud-row">
+          <span>速度</span>
+          <strong id="speed-readout">0.0 km/h</strong>
+        </div>
+        <div class="hud-row">
+          <span>手势</span>
+          <strong id="gesture-readout">初始化</strong>
+        </div>
+        <div class="hud-row">
+          <span>转向</span>
+          <strong id="steer-readout">0%</strong>
+        </div>
+      </section>
+
+      <section id="gesture-panel" aria-label="YOLO 2D gesture window">
+        <div class="gesture-title">
+          <span>YOLO 手势骨架</span>
+          <strong id="detector-fps">-- FPS</strong>
+        </div>
+        <div class="video-wrap">
+          <video id="gesture-video" playsinline muted></video>
+          <canvas id="gesture-overlay"></canvas>
+          <div class="gesture-hint">手势骨架 / 掌心轨迹</div>
+        </div>
+        <div class="gesture-metrics" aria-label="gesture detection metrics">
+          <div>
+            <span>运行</span>
+            <strong id="gesture-runtime">YOLO-Hand 准备中</strong>
+          </div>
+          <div>
+            <span>延迟</span>
+            <strong id="gesture-latency">-- ms</strong>
+          </div>
+          <div>
+            <span>手数</span>
+            <strong id="gesture-hands">0</strong>
+          </div>
+          <div>
+            <span>关节</span>
+            <strong id="gesture-landmarks">0</strong>
+          </div>
+        </div>
+        <div id="gesture-state">等待摄像头</div>
+      </section>
+
+      <section id="manual-panel" aria-label="manual fallback controls">
+        <div class="manual-title">
+          <span>备用滑块</span>
+          <strong id="manual-state">待机</strong>
+        </div>
+        <label class="slider-row">
+          <span>油门</span>
+          <input
+            id="throttle-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <strong id="throttle-value">0%</strong>
+        </label>
+        <label class="slider-row">
+          <span>刹车</span>
+          <input
+            id="brake-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <strong id="brake-value">0%</strong>
+        </label>
+        <label class="slider-row">
+          <span>后退</span>
+          <input
+            id="reverse-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <strong id="reverse-value">0%</strong>
+        </label>
+        <label class="slider-row">
+          <span>转向</span>
+          <input
+            id="steer-slider"
+            type="range"
+            min="-100"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <strong id="steer-value">0%</strong>
+        </label>
+      </section>
+
+      <div id="loading">
+        <strong>加载模型</strong>
+        <span id="loading-text">准备资源</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
